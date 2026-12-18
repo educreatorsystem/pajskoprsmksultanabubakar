@@ -127,7 +127,6 @@
         </div>
     </header>
 
-    <div id="reference-config-notice" role="status" class="container mx-auto px-4 py-3 text-sm text-amber-900 bg-amber-50 border-b border-amber-200" hidden style="display:none"></div>
     <!-- Navigation Tabs -->
     <nav id="app-tabs" class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
         <div class="container mx-auto px-4">
@@ -319,7 +318,7 @@
                 <!-- Filters -->
                 <div class="mb-4 relative">
                     <label for="filterProgramSearch" class="block mb-1 text-sm font-semibold text-gray-700">Carian program / pertandingan</label>
-                    <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-gray-400" aria-hidden="true"></i><input type="search" id="filterProgramSearch" oninput="renderReportTable()" placeholder="Cari nama program, unit, guru, pencapaian atau tarikh..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-3 py-3"></div>
+                    <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-gray-400" aria-hidden="true"></i><input type="search" id="filterProgramSearch" oninput="renderReportTable()" placeholder="Cari program, murid, guru, kelas, unit, pencapaian atau tarikh..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-3 py-3"></div>
                 </div>
                 <div class="filter-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-4">
                     <div>
@@ -386,7 +385,7 @@
 
                 <div class="mb-4">
                     <label for="oprSearch" class="block mb-1 text-sm font-semibold text-gray-700">Carian laporan OPR</label>
-                    <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-gray-400" aria-hidden="true"></i><input type="search" id="oprSearch" oninput="renderOPRCards()" placeholder="Cari program, murid, guru, kelas, unit, pencapaian atau tarikh..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-3 py-3"></div>
+                    <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-gray-400" aria-hidden="true"></i><input type="search" id="oprSearch" oninput="scheduleOPRSearch()" placeholder="Cari program, murid, guru, kelas, unit, pencapaian atau tarikh..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-3 py-3"></div>
                     <div class="filter-summary"><span id="opr-search-count" aria-live="polite"></span><button type="button" onclick="document.getElementById('oprSearch').value=''; renderOPRCards();"><i class="fa-solid fa-rotate-left"></i> Reset carian</button></div>
                 </div>
                 <!-- OPR Cards Grid -->
@@ -591,7 +590,7 @@
         // ==========================================
         // APPS SCRIPT CONNECTION (Kod 2)
         // ==========================================
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUlhq8D82I7W15NENerfI-S_oNkg-tVeav-mtiV5zR3AcDnZJlvtLWb2AYxAKilv2G/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4aRQb-tHPAwKLUXpbivEIOVUhbheW-ludnsV7UAvK44woKRRWrdKr6B8prgqeHG1W/exec';
         const SHEET_ID = '1_Y88QI9L7Yf7oDewwwFdBgMoXqN0fSWt3c3R-1QsMkA';
         const FOLDER_ID = '1lGSsxMAyffmv-DsZBKcacyE8XrUndl8E';
 
@@ -620,10 +619,9 @@
         // ==========================================
         // DATA RUJUKAN SEBENAR DARI GOOGLE SHEET CSV
         // ==========================================
-        // Ketiga-tiga CSV menggunakan sumber SMK Sultan Abu Bakar, dengan GID berasingan.
-        const CSV_URL_GURU = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSI-EEsO1tIJ-3xDw2fFLdhwQnasQgNM9_T82D36Vmz3b6P88Q_jLOaEhPHRvMG3knYhXXE5fhiqs4i/pub?gid=464426741&single=true&output=csv';
-        const CSV_URL_MURID = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSI-EEsO1tIJ-3xDw2fFLdhwQnasQgNM9_T82D36Vmz3b6P88Q_jLOaEhPHRvMG3knYhXXE5fhiqs4i/pub?gid=1120018474&single=true&output=csv';
-        const CSV_URL_UNIT_JAWATAN = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSI-EEsO1tIJ-3xDw2fFLdhwQnasQgNM9_T82D36Vmz3b6P88Q_jLOaEhPHRvMG3knYhXXE5fhiqs4i/pub?gid=405387551&single=true&output=csv';
+        const CSV_URL_GURU = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRZ-vi-h2kzbJJehm1Beqyu2Bhuw_uqP9eWa3DX0u29PWorGaDlmVQasfIDkS4JHZ6HPf-lOzaJUH4b/pub?gid=464426741&single=true&output=csv';
+        const CSV_URL_MURID = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRZ-vi-h2kzbJJehm1Beqyu2Bhuw_uqP9eWa3DX0u29PWorGaDlmVQasfIDkS4JHZ6HPf-lOzaJUH4b/pub?gid=1120018474&single=true&output=csv';
+        const CSV_URL_UNIT_JAWATAN = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRZ-vi-h2kzbJJehm1Beqyu2Bhuw_uqP9eWa3DX0u29PWorGaDlmVQasfIDkS4JHZ6HPf-lOzaJUH4b/pub?gid=405387551&single=true&output=csv';
 
         let studentsData = []; // Format: { id, name, class } daripada CSV KELAS, NAMA MURID
         let teachersData = []; // Format: { id, name } daripada CSV BIL, NAMA GURU
@@ -707,32 +705,23 @@
             if (showOverlay) showLoader('Memuat turun senarai murid dan guru...');
 
             try {
-                const issues = [];
-                const loadCSV = async (url, key) => {
-                    if (!url) { issues.push('URL CSV '+key+' belum ditetapkan.'); return ''; }
-                    try { return await fetchCSV(url, key); }
-                    catch (err) { issues.push('CSV '+key+' gagal dimuat.'); console.warn(err); return ''; }
-                };
                 const [studentCSV, teacherCSV, unitCSV] = await Promise.all([
-                    loadCSV(CSV_URL_MURID, 'murid'),
-                    loadCSV(CSV_URL_GURU, 'guru'),
-                    loadCSV(CSV_URL_UNIT_JAWATAN, 'unit_jawatan')
+                    fetchCSV(CSV_URL_MURID, 'murid'),
+                    fetchCSV(CSV_URL_GURU, 'guru'),
+                    fetchCSV(CSV_URL_UNIT_JAWATAN, 'unit_jawatan')
                 ]);
 
                 const [studentHeader, ...studentRows] = parseCSV(studentCSV);
                 const [teacherHeader, ...teacherRows] = parseCSV(teacherCSV);
                 const [unitHeader, ...unitRows] = parseCSV(unitCSV);
-                const sc = csvColumn(studentHeader, ['KELAS','NAMA KELAS','TINGKATAN / KELAS','TINGKATAN KELAS','TINGKATAN'], -1);
-                const sn = csvColumn(studentHeader, ['NAMA MURID','NAMA PELAJAR','NAMA','NAMA PENUH'], -1);
-                const tn = csvColumn(teacherHeader, ['NAMA GURU','NAMA','NAMA PENUH','NAMA GURU PENUH'], -1);
-                const isPupilCSV = csvColumn(teacherHeader, ['KELAS','NAMA KELAS','TINGKATAN','TINGKATAN / KELAS','TINGKATAN KELAS','NAMA MURID','NAMA PELAJAR'], -1) >= 0;
-                if (studentCSV && (sc < 0 || sn < 0)) issues.push('Header CSV murid tidak sepadan (KELAS dan NAMA MURID).');
-                if (teacherCSV && (tn < 0 || isPupilCSV)) issues.push('CSV guru tidak sepadan. Semak tab NAMA GURU.');
+                const sc = csvColumn(studentHeader, ['KELAS','NAMA KELAS','TINGKATAN / KELAS','TINGKATAN KELAS'], 0);
+                const sn = csvColumn(studentHeader, ['NAMA MURID','NAMA PELAJAR','NAMA','NAMA PENUH'], 1);
+                const tn = csvColumn(teacherHeader, ['NAMA GURU','NAMA','NAMA PENUH'], teacherHeader?.length === 1 ? 0 : 1);
                 const ti = csvColumn(teacherHeader, ['BIL','BIL.','NO','NO.'], -1);
                 const uc = csvColumn(unitHeader, ['UNIT','UNIT KATEGORI','UNIT KOKURIKULUM','KATEGORI UNIT','KATEGORI'], 0);
                 const un = csvColumn(unitHeader, ['PECAHAN UNIT','NAMA UNIT','SUB UNIT','UNIT KHUSUS'], 1);
 
-                studentsData = (sc >= 0 && sn >= 0 ? studentRows : [])
+                studentsData = studentRows
                     .map((row, index) => ({
                         id: 'M' + (index + 1),
                         class: (row[sc] || '').trim(),
@@ -740,7 +729,7 @@
                     }))
                     .filter(stu => stu.name && stu.class);
 
-                teachersData = (tn >= 0 && !isPupilCSV ? teacherRows : [])
+                teachersData = teacherRows
                     .map((row, index) => ({
                         id: 'G' + ((row[ti] || '').trim() || (index + 1)),
                         name: (row[tn] || '').trim()
@@ -759,8 +748,6 @@
                 updateJawatanFilterDropdowns();
                 if (document.querySelector('.tab-content.active')?.id === 'tab-5') renderJawatTable();
 
-                const notice = document.getElementById('reference-config-notice');
-                if (notice) { notice.textContent = issues.join(' '); notice.hidden = !issues.length; notice.style.display = issues.length ? 'block' : 'none'; }
                 if (studentsData.length === 0 || teachersData.length === 0 || jawatanUnitData.length === 0) {
                     showToast('Amaran: Senarai murid/guru/unit tidak lengkap. Semak publish CSV Google Sheet.', 'error');
                 } else {
@@ -789,11 +776,10 @@
 
         // Pre-populate filters based on mock data / data sebenar
         function populateClassFilters() {
-            const classes = [...new Set([...studentsData.map(s => s.class), ...reportsData.flatMap(r => (r.students || []).map(s => s.class)), ...positionsData.map(p => p.studentClass)].filter(Boolean))].sort();
+            const classes = [...new Set(studentsData.map(s => s.class).filter(Boolean))].sort();
             const classFilter = document.getElementById('filterKelas');
             const jawatClassFilter = document.getElementById('filterJawatKelas');
             if (!classFilter || !jawatClassFilter) return;
-            const oldClass = classFilter.value, oldJawatClass = jawatClassFilter.value;
             classFilter.innerHTML = '<option value="">Semua Kelas</option>';
             jawatClassFilter.innerHTML = '<option value="">Semua Kelas</option>';
             classes.forEach(c => {
@@ -807,8 +793,6 @@
                 optJawat.innerHTML = c;
                 jawatClassFilter.appendChild(optJawat);
             });
-            if (classes.includes(oldClass)) classFilter.value = oldClass;
-            if (classes.includes(oldJawatClass)) jawatClassFilter.value = oldJawatClass;
         }
 
         function populateJawatanUnitDropdowns() {
@@ -1026,7 +1010,6 @@
                     const jawatan = result.data?.jawatan || result.jawatan || [];
                     reportsData = laporan.map(normalizeReport);
                     positionsData = jawatan.map(normalizePosition);
-                    populateClassFilters();
 
                     // Kemas kini dropdown sahaja. Jadual/kad pada tab tersembunyi
                     // hanya dirender apabila pengguna membuka tab tersebut.
@@ -1523,19 +1506,34 @@ ANCAMAN/CABARAN (T):
         // TAB 2: REKOD PROGRAM LOGICS
         // ==========================================
         // Carian perkataan tanpa mengira huruf besar/kecil; semua perkataan mesti sepadan.
-        function matchesProgramSearch(rep, query, includeStudents = false) {
-            const normalize = v => String(v ?? '').toLocaleLowerCase('ms-MY').replace(/\s+/g, ' ').trim();
-            const words = normalize(query).split(' ').filter(Boolean);
-            if (!words.length) return true;
-            const values = [rep.name, rep.unit, rep.level, rep.category, rep.achievement,
-                rep.dateStart, rep.dateEnd, formatDate(rep.dateStart), formatDate(rep.dateEnd),
-                ...(rep.teachers || []).map(t => t.name)];
-            if (includeStudents) values.push(...(rep.students || []).map(stu => `${stu.name || ''} ${stu.class || ''}`));
-            const haystack = normalize(values.join(' '));
+        function searchWords(value) {
+            return normalizeFilterText(value).split(' ').filter(Boolean);
+        }
+        function matchesSearchFields(query, values) {
+            const words = searchWords(query);
+            const haystack = normalizeFilterText(values.join(' '));
             return words.every(word => haystack.includes(word));
         }
+        function programSearchFields(rep) {
+            const dates = [rep.dateStart, rep.dateEnd].filter(Boolean);
+            const dateAliases = dates.flatMap(date => {
+                const formatted = formatDate(date);
+                const match = String(date).match(/^(\d{4})-(\d{2})-(\d{2})/);
+                return match ? [date, formatted, `${match[3]}/${match[2]}/${match[1]}`, `${Number(match[3])}/${Number(match[2])}/${match[1]}`] : [date, formatted];
+            });
+            return [rep.name, rep.unit, rep.level, rep.category, rep.achievement,
+                ...dateAliases, ...(rep.teachers || []).map(t => t.name)];
+        }
+        function matchesProgramSearch(rep, query, includeStudents = false, student = null) {
+            const values = programSearchFields(rep);
+            if (student) values.push(student.name, student.class);
+            if (!includeStudents) return matchesSearchFields(query, values);
+            // OPR: satu program sepadan jika maklumat program atau salah seorang muridnya sepadan.
+            return matchesSearchFields(query, values) || (rep.students || []).some(stu =>
+                matchesSearchFields(query, [...values, stu.name, stu.class]));
+        }
         function getFilteredReportRows() {
-            const searchName = (document.getElementById('filterMurid')?.value || '').trim().toLocaleLowerCase('ms-MY');
+            const searchName = document.getElementById('filterMurid')?.value || '';
             const programQuery = document.getElementById('filterProgramSearch')?.value || '';
             const fKelas = document.getElementById('filterKelas')?.value || '';
             const fPeringkat = document.getElementById('filterPeringkat')?.value || '';
@@ -1544,16 +1542,16 @@ ANCAMAN/CABARAN (T):
 
             const rows = [];
             reportsData.forEach(rep => {
-                if (!matchesProgramSearch(rep, programQuery)) return;
-                if (fPeringkat && rep.level !== fPeringkat) return;
-                if (fUnit && rep.unit !== fUnit) return;
+                if (!valueMatchesFilter(rep.level, fPeringkat)) return;
+                if (!valueMatchesFilter(rep.unit, fUnit)) return;
                 if (!valueMatchesFilter(rep.achievement, fAchievement)) return;
 
                 (rep.students || []).forEach(stu => {
                     const studentName = stu.name || '';
                     const studentClass = stu.class || '';
-                    if (searchName && !studentName.toLocaleLowerCase('ms-MY').includes(searchName)) return;
-                    if (fKelas && studentClass !== fKelas) return;
+                    if (!matchesProgramSearch(rep, programQuery, false, stu)) return;
+                    if (!matchesSearchFields(searchName, [studentName])) return;
+                    if (!valueMatchesFilter(studentClass, fKelas)) return;
                     rows.push({ rep, stu });
                 });
             });
@@ -1719,7 +1717,13 @@ ANCAMAN/CABARAN (T):
         // ==========================================
         // TAB 3: ONE PAGE REPORT LOGICS
         // ==========================================
+        let oprSearchTimer;
+        function scheduleOPRSearch() {
+            clearTimeout(oprSearchTimer);
+            oprSearchTimer = setTimeout(renderOPRCards, 180);
+        }
         function renderOPRCards() {
+            clearTimeout(oprSearchTimer);
             const container = document.getElementById('opr-cards-container');
             container.innerHTML = '';
             const query = document.getElementById('oprSearch')?.value || '';
